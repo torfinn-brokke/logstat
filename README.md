@@ -8,7 +8,7 @@ This is an AWK program for processing the contents of log files.
 
 ## Requirements
 
-`logstat` requires `gawk` to be installed on your system.
+`logstat` requires `gawk` to be installed on your system. It is made with `gawk` version 5.2.1.
 
 To check whether it is already installed, run the following command:
 
@@ -36,11 +36,13 @@ Clone the repository:
 $ git clone https://github.com/torfinn-brokke/logstat.git
 ```
 
-Run the program using the following command:
+Run the program from the directory it is in using the following command:
 
 ```bash
 $ gawk -f logstat.awk file_1.log file_2.log
 ```
+
+There is no limit to the amount of files that can be processed per execution of the program.
 
 ## Usage
 
