@@ -36,18 +36,10 @@ Clone the repository:
 $ git clone https://github.com/torfinn-brokke/logstat.git
 ```
 
-Copy the file `logstat` to your `~/bin` folder:
+Run the program using the following command:
 
 ```bash
-$ cp logstat ~/bin/
-```
-
-> **NOTE:** the above assumes that `~/bin` is in your `$PATH` environment variable. Check it with the command `echo $PATH`. If it is not, you can either add it (using the command `export PATH="$HOME/bin:$PATH"`) or make a symlink into a directory that is already on the path.
-
-Make the file executable:
-
-```bash
-$ chmod +x ~/bin/logstat
+$ gawk -f logstat.awk file_1.log file_2.log
 ```
 
 ## Usage
