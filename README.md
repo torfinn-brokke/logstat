@@ -1,6 +1,6 @@
 # logstat
 
-[![Project Status: Active](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active) [![License](https://img.shields.io/github/license/torfinn-brokke/logstat)](https://github.com/torfinn-brokke/logstat/blob/main/LICENSE) [![Last Commit](https://img.shields.io/github/last-commit/torfinn-brokke/logstat)](https://github.com/torfinn-brokke/logstat/commits/main) [![ShellCheck](https://github.com/torfinn-brokke/logstat/actions/workflows/shellcheck.yml/badge.svg)](https://github.com/torfinn-brokke/logstat/actions/workflows/shellcheck.yml)
+[![Project Status: Active](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active) [![License](https://img.shields.io/github/license/torfinn-brokke/logstat)](https://github.com/torfinn-brokke/logstat/blob/main/LICENSE) [![Last Commit](https://img.shields.io/github/last-commit/torfinn-brokke/logstat)](https://github.com/torfinn-brokke/logstat/commits/main)
 
 This is an AWK program for processing the contents of log files.
 
