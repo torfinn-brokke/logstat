@@ -26,8 +26,6 @@ BEGIN {
         next
     } else if (NF != 4) {
         error_nonfatal("incorrect number of records; expected 4: line ", NR)
-        count_valid--
-        count_invalid++
         next
     } else {
         if ($2 ~ /ERROR/) { err++ }
@@ -35,8 +33,6 @@ BEGIN {
         else if ($2 ~/INFO/) { info++ }
         else {
             error_nonfatal("expected level INFO/WARN/ERROR: line ", NR)
-            count_valid--
-            count_invalid++
         }
 
     }
@@ -59,4 +55,6 @@ function error_fatal(msg, file) {
 
 function error_nonfatal(msg, l) {
     printf("ERROR: %s%s\n", msg, l) >"/dev/stderr"
+    count_valid--
+    count_invalid++
 }
