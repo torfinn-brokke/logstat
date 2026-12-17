@@ -9,7 +9,7 @@ BEGIN {
     count_valid = 0
     count_invalid = 0
     if (ARGC <= 1)
-        error("no input files; at least one expected")
+        error_fatal("no input files; at least one expected")
     for (i = 1; i <= ARGC-1; i++) {
         if (ARGV[i] ~ /\/$/)
             error_fatal("input file is a directory: ", ARGV[i])
