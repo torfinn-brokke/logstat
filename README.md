@@ -112,7 +112,7 @@ Total number of invalid entries: 6
 
 ## Notes
 
-* This project has mainly served as an exercise during my journey towards mastering the AWK language.
+* This project has mainly served as an exercise during my journey towards mastering the AWK language. Take it for what it is, and modify it as you see fit.
 
 ## License
 
