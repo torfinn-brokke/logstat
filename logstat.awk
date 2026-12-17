@@ -1,6 +1,7 @@
 @load "filefuncs"
 
 BEGIN {
+    PROCINFO["sorted_in"] = "comp"
     FS = "|"
     err = 0
     warn = 0
@@ -39,14 +40,13 @@ BEGIN {
         } else {
             if ($2 ~ /ERROR/) {
                 err++
-                errtype[$3]++
-                print $3, err, errtype[$3]
+                err_count[$2, " ", $3]++
             } else if ($2 ~ /WARN/) {
                 warn++
-                warntype[$3]++
+                warn_count[$2, " ", $3]++
             } else if ($2 ~/INFO/) {
                 info++
-                infotype[$3]++
+                info_count[$2, " ", $3]++
             } else {
                 error_nonfatal("expected level INFO/WARN/ERROR: line ", NR)
             }
@@ -55,11 +55,32 @@ BEGIN {
 }
 
 END {
+    output_err = 0
+    output_warn = 0
+    output_info = 0
     if (fatalerror != 1) {
         printf("\n--- START REPORT ---\n\n")
         printf("File(s) contain(s) %s errors, %s warnings and %s info messages.\n",
             err, warn, info)
-        printf("Total number of valid entries: %s\n", count_valid)
+        printf("\nThe three error sources occurring most often are:\n\n")
+        for (i in err_count) {
+            print i ": " err_count[i]
+            if (++output_err>= 3)
+                break
+            }
+        printf("\nThe three warning sources occurring most often are:\n\n")
+        for (i in warn_count) {
+            print i ": " warn_count[i]
+            if (++output_warn >= 3)
+                break
+            }
+        printf("\nThe three informational sources occurring most often are:\n\n")
+        for (i in info_count) {
+            print i ": " info_count[i]
+            if (++output_info >= 3)
+                break
+            }
+        printf("\nTotal number of valid entries: %s\n", count_valid)
         printf("Total number of invalid entries: %s\n", count_invalid)
         printf("\n--- END REPORT ---\n")
     }
@@ -88,10 +109,7 @@ function time_val(t,    x, y, z, w, time_err) {
     return time_err
 }
 
-function isort(A, n,    i, j, t) {
-    for (i = 2; i <= n; i++) {
-        for (j = i; j > 1 && A[j-1] > A[j]; j--) {
-            t = A[j-1]; A[j-1] = A[j]; A[j] = t
-        }
-    }
+function comp(i1, v1, i2, v2) {
+    if (v1 != v2) return (v2 - v1)
+    return (i1 > i2) - (i1 < i2)
 }
