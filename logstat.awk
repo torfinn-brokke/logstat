@@ -14,7 +14,7 @@ BEGIN {
         if (ARGV[i] ~ /\/$/)
             error_fatal("input file is a directory: ", ARGV[i])
         else if (getline <ARGV[i] == 0)
-            error_fatal("input file is empty: ", ARGV[i])
+            error_fatal("input file is an empty (zero-byte) file: ", ARGV[i])
         else if (stat(ARGV[i], null) == -1)
             error_fatal("input file does not exist: ", ARGV[i])
         else if (getline <ARGV[i] == -1)
