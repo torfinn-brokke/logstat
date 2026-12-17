@@ -22,47 +22,52 @@ BEGIN {
 }
 
 {
-    count_valid++
-    if ($0 ~ /^$/) {
-        count_valid--
-        next
-    } else if ($0 ~ /^#/) {
-        count_valid--
-        next
-    } else if (NF != 4) {
-        error_nonfatal("incorrect number of records; expected 4: line ", NR)
-        next
-    } else if (time_val($1) == 1) {
-        error_nonfatal("invalid date/time: line ", NR)
-        next
-    } else {
-        if ($2 ~ /ERROR/) {
-            err++
-            errtype[$3]++
-            print $3, err, errtype[$3]
-        } else if ($2 ~ /WARN/) {
-            warn++
-            warntype[$3]++
-        } else if ($2 ~/INFO/) {
-            info++
-            infotype[$3]++
+    if (fatalerror != 1) {
+        count_valid++
+        if ($0 ~ /^$/) {
+            count_valid--
+            next
+        } else if ($0 ~ /^#/) {
+            count_valid--
+            next
+        } else if (NF != 4) {
+            error_nonfatal("incorrect number of records; expected 4: line ", NR)
+            next
+        } else if (time_val($1) == 1) {
+            error_nonfatal("invalid date/time: line ", NR)
+            next
         } else {
-            error_nonfatal("expected level INFO/WARN/ERROR: line ", NR)
+            if ($2 ~ /ERROR/) {
+                err++
+                errtype[$3]++
+                print $3, err, errtype[$3]
+            } else if ($2 ~ /WARN/) {
+                warn++
+                warntype[$3]++
+            } else if ($2 ~/INFO/) {
+                info++
+                infotype[$3]++
+            } else {
+                error_nonfatal("expected level INFO/WARN/ERROR: line ", NR)
+            }
         }
     }
 }
 
 END {
-    printf("\n--- START REPORT ---\n\n")
-    printf("File(s) contain(s) %s errors, %s warnings and %s info messages.\n",
-        err, warn, info)
-    printf("Total number of valid entries: %s\n", count_valid)
-    printf("Total number of invalid entries: %s\n", count_invalid)
-    printf("\n--- END REPORT ---\n")
+    if (fatalerror != 1) {
+        printf("\n--- START REPORT ---\n\n")
+        printf("File(s) contain(s) %s errors, %s warnings and %s info messages.\n",
+            err, warn, info)
+        printf("Total number of valid entries: %s\n", count_valid)
+        printf("Total number of invalid entries: %s\n", count_invalid)
+        printf("\n--- END REPORT ---\n")
+    }
 }
 
 function error_fatal(msg, file) {
     printf("ERROR: %s%s\n", msg, file) >"/dev/stderr"
+    fatalerror = 1
     exit 1
 }
 
