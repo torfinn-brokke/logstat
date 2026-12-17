@@ -40,9 +40,7 @@ BEGIN {
         else {
             error_nonfatal("expected level INFO/WARN/ERROR: line ", NR)
         }
-
     }
-
 }
 
 END {
