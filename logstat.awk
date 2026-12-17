@@ -1,3 +1,5 @@
+@load "filefuncs"
+
 BEGIN {
     FS = "|"
     err = 0
@@ -12,7 +14,7 @@ BEGIN {
             error_fatal("input file is a directory: ", ARGV[i])
         else if (getline <ARGV[i] == 0)
             error_fatal("input file is empty: ", ARGV[i])
-        else if (system("test ! -e " ARGV[i] " 1>&2") == 0)
+        else if (stat(ARGV[i], null) == -1)
             error_fatal("input file does not exist: ", ARGV[i])
         else if (getline <ARGV[i] == -1)
             error_fatal("file is unreadable: ", ARGV[i])
@@ -34,10 +36,17 @@ BEGIN {
         error_nonfatal("invalid date/time: line ", NR)
         next
     } else {
-        if ($2 ~ /ERROR/) { err++ }
-        else if ($2 ~ /WARN/) { warn++ }
-        else if ($2 ~/INFO/) { info++ }
-        else {
+        if ($2 ~ /ERROR/) {
+            err++
+            errtype[$3]++
+            print $3, err, errtype[$3]
+        } else if ($2 ~ /WARN/) {
+            warn++
+            warntype[$3]++
+        } else if ($2 ~/INFO/) {
+            info++
+            infotype[$3]++
+        } else {
             error_nonfatal("expected level INFO/WARN/ERROR: line ", NR)
         }
     }
@@ -72,4 +81,12 @@ function time_val(t,    x, y, z, w, time_err) {
     if (y !~ w)
         time_err = 1
     return time_err
+}
+
+function isort(A, n,    i, j, t) {
+    for (i = 2; i <= n; i++) {
+        for (j = i; j > 1 && A[j-1] > A[j]; j--) {
+            t = A[j-1]; A[j-1] = A[j]; A[j] = t
+        }
+    }
 }
