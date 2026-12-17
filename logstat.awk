@@ -11,14 +11,17 @@ BEGIN {
     if (ARGC <= 1)
         error_fatal("no input files; at least one expected")
     for (i = 1; i <= ARGC-1; i++) {
-        if (ARGV[i] ~ /\/$/)
+        if (ARGV[i] ~ /\/$/) {
             error_fatal("input file is a directory: ", ARGV[i])
-        else if (getline <ARGV[i] == 0)
+            close(ARGV[i])
+        } else if (getline <ARGV[i] == 0)
             error_fatal("input file is an empty (zero-byte) file: ", ARGV[i])
         else if (stat(ARGV[i], null) == -1)
             error_fatal("input file does not exist: ", ARGV[i])
-        else if (getline <ARGV[i] == -1)
+        else if (getline <ARGV[i] == -1) {
             error_fatal("file is unreadable: ", ARGV[i])
+            close(ARGV[i])
+        }
     }
 }
 
