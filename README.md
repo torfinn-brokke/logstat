@@ -71,6 +71,45 @@ The following types of invalid input will be excluded from the totals in the fin
 * A level that is neither `INFO`, `WARN` or `ERROR`.
 * A date and time that is not in the DD.MM.YYYY HH:MM:SS format, including invalid dates and times like 30.02.2027 or 16:69:00.
 
+The following is an example output from `logstat`, including some non-fatal errors:
+
+```bash
+$ awk -f logstat.awk log_1.log log_2.log log_3.log
+ERROR: invalid date/time: line 18
+ERROR: incorrect number of records; expected 4: line 19
+ERROR: incorrect number of records; expected 4: line 20
+ERROR: expected level INFO/WARN/ERROR: line 21
+ERROR: invalid date/time: line 22
+ERROR: invalid date/time: line 23
+
+--- START REPORT ---
+
+File(s) contain(s) 4 errors, 5 warnings and 11 info messages.
+
+The three error sources occurring most often are:
+
+ERROR auth: 2
+ERROR api: 1
+ERROR web: 1
+
+The three warning sources occurring most often are:
+
+WARN auth: 2
+WARN cache: 1
+WARN db: 1
+
+The three informational sources occurring most often are:
+
+INFO auth: 5
+INFO db: 3
+INFO api: 1
+
+Total number of valid entries: 20
+Total number of invalid entries: 6
+
+--- END REPORT ---
+```
+
 ## Notes
 
 * This project has mainly served as an exercise during my journey towards mastering the AWK language.
