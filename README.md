@@ -48,7 +48,7 @@ There is no limit to the amount of files that can be processed per execution of 
 
 `logstat` takes one or more files as input and generates a combined report showing the sum total of records in all files that match each of the levels `INFO`, `WARN` and `ERROR`. The program expects `|` as a field separator.
 
-The program also shows the top three sources for each of the three levels (or as many sources as there are if there are fewer than three) by the number of times they occur in the records. In the event of a tie, the first source name in an ascending sort wins.
+The program also shows the top three level and source names for each of the three levels (or as many sources as there are if there are fewer than three) by the number of times they occur in the records. In the event of a tie, the first source name in an ascending sort wins.
 
 Legal entries that are not records (blank lines and comments prefixed by `#`) are silently ignored and not included in any totals. In this case, `logstat` exits with an exit code of 0, just like any normal run.
 

@@ -32,19 +32,19 @@ BEGIN {
             count_valid--
             next
         } else if (NF != 4) {
-            error_nonfatal("incorrect number of records; expected 4: line ", NR)
+            error_nonfatal("incorrect number of fields; expected 4: line ", NR)
             next
         } else if (time_val($1) == 1) {
             error_nonfatal("invalid date/time: line ", NR)
             next
         } else {
-            if ($2 ~ /ERROR/) {
+            if ($2 == "ERROR") {
                 err++
                 err_count[$2, " ", $3]++
-            } else if ($2 ~ /WARN/) {
+            } else if ($2 == "WARN") {
                 warn++
                 warn_count[$2, " ", $3]++
-            } else if ($2 ~/INFO/) {
+            } else if ($2 == "INFO") {
                 info++
                 info_count[$2, " ", $3]++
             } else {
