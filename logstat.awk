@@ -62,19 +62,19 @@ END {
         printf("\n--- START REPORT ---\n\n")
         printf("File(s) contain(s) %s errors, %s warnings and %s info messages.\n",
             err, warn, info)
-        printf("\nThe three error sources occurring most often are:\n\n")
+        printf("\nThe three (or as many as present) error sources occurring most often are:\n\n")
         for (i in err_count) {
             print i ": " err_count[i]
             if (++output_err>= 3)
                 break
             }
-        printf("\nThe three warning sources occurring most often are:\n\n")
+        printf("\nThe three (or as many as present) warning sources occurring most often are:\n\n")
         for (i in warn_count) {
             print i ": " warn_count[i]
             if (++output_warn >= 3)
                 break
             }
-        printf("\nThe three informational sources occurring most often are:\n\n")
+        printf("\nThe three (or as many as present) informational sources occurring most often are:\n\n")
         for (i in info_count) {
             print i ": " info_count[i]
             if (++output_info >= 3)
