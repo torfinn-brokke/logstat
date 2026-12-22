@@ -4,7 +4,7 @@
 
 This is an AWK program for processing the contents of log files.
 
-> **NOTE:** this has been a learning project for me as part of getting to grips with the AWK programming language as I worked my way through the book *The AWK Programming Language* (A. Aho, B. Kernighan and P. Weinberger). It is `gawk` specific and not meant as a general purpose log reading tool. I am making it public on GitHub in case it may serve as an inspiration for others looking to learn this small but highly useful programming language. Contributions and/or forks are welcome.
+> **NOTE:** this has been a learning project for me as part of getting to grips with the AWK programming language. I wrote it while working my way through the excellent book *The AWK Programming Language* (A. Aho, B. Kernighan and P. Weinberger). It is `gawk` specific and not meant as a general purpose log reading tool. I am making it public on GitHub in case it may serve as an inspiration for others looking to learn this small but highly useful programming language. Contributions and/or forks are welcome.
 
 ## Requirements
 
