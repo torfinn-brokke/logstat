@@ -4,7 +4,7 @@
 
 This is an AWK program for processing the contents of log files.
 
-> **NOTE:** this has been a learning project for me as part of getting to grips with Bash scripting, SQLite3, and using GitHub. Treat it like what it is: an experimental learning tool.
+> **NOTE:** this has been a learning project for me as part of getting to grips with the AWK programming language as I worked my way through the book *The AWK Programming Language* (A. Aho, B. Kernighan and P. Weinberger). It is `gawk` specific and not meant as a general purpose log reading tool. I am making it public on GitHub in case it may serve as an inspiration for others looking to learn this small but highly useful programming language. Contributions and/or forks are welcome.
 
 ## Requirements
 
@@ -45,6 +45,8 @@ $ gawk -f logstat.awk file_1.log file_2.log
 There is no limit to the amount of files that can be processed per execution of the program.
 
 ## Usage
+
+> **NOTE:** The `logfiles.tar` archive, which is part of this repository, contains three small example log files: `good.log`, `mixed.log` and `other.log`. These can be used to test `logstat`. `good.log` and `other.log` are both properly formatted, while `mixed.log` contains a mix of properly formatted records, incorrect records, and records that are to be ignored (comments and empty lines). Use them for trying out `logstat` if you want.
 
 `logstat` takes one or more files as input and generates a combined report showing the sum total of records in all files that match each of the levels `INFO`, `WARN` and `ERROR`. The program expects `|` as a field separator.
 
