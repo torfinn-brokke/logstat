@@ -46,7 +46,7 @@ There is no limit to the amount of files that can be processed per execution of 
 
 ## Usage
 
-> **NOTE:** The `logfiles.tar` archive, which is part of this repository, contains three small example log files: `good.log`, `mixed.log` and `other.log`. These can be used to test `logstat`. `good.log` and `other.log` are both properly formatted, while `mixed.log` contains a mix of properly formatted records, incorrect records, and records that are to be ignored (comments and empty lines). Use them for trying out `logstat` if you want.
+> **NOTE:** the `logfiles.tar` archive, which is part of this repository, contains three small example log files: `good.log`, `mixed.log` and `other.log`. These can be used to test `logstat`. `good.log` and `other.log` are both properly formatted, while `mixed.log` contains a mix of properly formatted records, incorrect records, and records that are to be ignored (comments and empty lines). Use them for trying out `logstat` if you want.
 
 `logstat` takes one or more files as input and generates a combined report showing the sum total of records in all files that match each of the levels `INFO`, `WARN` and `ERROR`. The program expects `|` as a field separator.
 
